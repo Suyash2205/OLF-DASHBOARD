@@ -3,6 +3,7 @@
 import type { FeeRow } from "@/lib/fees";
 import { updateFeesRowAction } from "@/app/dashboard/fees/actions";
 import { useMemo, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 
 type Props = {
   headers: string[];
@@ -10,6 +11,7 @@ type Props = {
 };
 
 export function FeesTable({ headers, rows }: Props) {
+  const router = useRouter();
   const [q, setQ] = useState("");
   const [standard, setStandard] = useState("");
   const [pending, setPending] = useState("");
@@ -69,6 +71,7 @@ export function FeesTable({ headers, rows }: Props) {
       }
       setMessage("Saved to Google Sheet.");
       setEditing(null);
+      router.refresh();
     });
   }
 
