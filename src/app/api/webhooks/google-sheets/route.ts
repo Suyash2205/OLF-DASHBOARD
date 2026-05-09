@@ -36,7 +36,7 @@ export async function POST(req: Request) {
   }
 
   for (const id of allow) {
-    revalidateTag(`spreadsheet:${id}`);
+    revalidateTag(`spreadsheet:${id}`, "default");
   }
   revalidatePath("/dashboard/fees");
   revalidatePath("/dashboard/finance");
