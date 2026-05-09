@@ -1,6 +1,6 @@
 import { allowedSpreadsheetIds } from "@/config/sheet-maps";
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 
 export async function POST(req: Request) {
   const expected = process.env.SHEETS_WEBHOOK_SECRET;
@@ -35,6 +35,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Unknown spreadsheet" }, { status: 400 });
   }
 
+  for (const id of allow) {
+    revalidateTag(`spreadsheet:${id}`);
+  }
   revalidatePath("/dashboard/fees");
   revalidatePath("/dashboard/finance");
   revalidatePath("/dashboard");
